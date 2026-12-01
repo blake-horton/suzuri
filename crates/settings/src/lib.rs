@@ -54,6 +54,9 @@ pub const UI_THEME_LABELS: &[&str] = &[
 /// Its mode; "system" follows the OS. The first is the default.
 pub const UI_MODES: &[&str] = &["dark", "light", "system"];
 pub const UI_MODE_LABELS: &[&str] = &["Dark", "Light", "System"];
+/// What moves over the terminal (Go's shell_ambient): nothing, or falling
+/// code in the theme's colours. The first is the default.
+pub const AMBIENTS: &[&str] = &["none", "rain"];
 /// Go suzuri's terminal theme and ANSI map, replaced by ui_theme: dropped
 /// from the file on load.
 const RETIRED_KEYS: &[&str] = &["theme", "shell_ansi_map"];
@@ -259,6 +262,10 @@ pub fn normalize(v: Value) -> Value {
         .filter(|t| UI_MODES.contains(&t.as_str()))
         .unwrap_or_else(|| UI_MODES[0].into());
     m.insert("ui_mode".into(), mode.into());
+    let ambient = s(&m, "shell_ambient")
+        .filter(|a| AMBIENTS.contains(&a.as_str()))
+        .unwrap_or_else(|| AMBIENTS[0].into());
+    m.insert("shell_ambient".into(), ambient.into());
 
     // Go's Bg anim: keep animating while another app has focus.
     let anim = m

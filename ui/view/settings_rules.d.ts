@@ -4,7 +4,7 @@
 
 /** One part of the Settings window. */
 export type SettingsPart =
-  | "theme" | "mode" | "font" | "size" | "text_size" | "cursor"
+  | "theme" | "mode" | "rain" | "font" | "size" | "text_size" | "cursor"
   | "new_tab_profile" | "notice" | "animate_unfocused" | "restore_sessions" | "profiles"
 
 /** The Look page's parts, in order. */

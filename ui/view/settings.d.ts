@@ -16,6 +16,8 @@ export interface Settings {
   ui_theme?: string
   ui_mode?: string
   ui_text_size?: string
+  /** "rain": falling code over the terminal; "none" (the default): nothing. */
+  shell_ambient?: string
   notice_position?: string
   animate_unfocused?: boolean
   restore_sessions?: boolean

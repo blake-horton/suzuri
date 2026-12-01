@@ -51,6 +51,7 @@ write atomically (temp file, then rename).
 | `cursor` | `CURSORS`: block, underline, bar (`cursor_code` gives 1/2/3) | block |
 | `ui_theme` | `UI_THEMES` (Astryx themes), labels `UI_THEME_LABELS` | neutral |
 | `ui_mode` | `UI_MODES`: dark, light, system | dark |
+| `shell_ambient` | `AMBIENTS`: none, rain (falling code over the terminal) | none |
 | `ui_text_size` | `TEXT_SIZES` (the window chrome's text) | xl |
 | `notice_position` | `NOTICE_POSITIONS` (screen corners) | bottom-left |
 | `animate_unfocused` | bool | true |

@@ -324,6 +324,23 @@ fn notice_position_is_one_of_go_anchors() {
 }
 
 #[test]
+fn rain_is_off_unless_asked_for() {
+    assert_eq!(normalize(json!({}))["shell_ambient"], "none");
+    assert_eq!(
+        normalize(json!({"shell_ambient": " Rain "}))["shell_ambient"],
+        "rain"
+    );
+    assert_eq!(
+        normalize(json!({"shell_ambient": "snow"}))["shell_ambient"],
+        "none"
+    );
+    assert_eq!(
+        normalize(json!({"shell_ambient": 1}))["shell_ambient"],
+        "none"
+    );
+}
+
+#[test]
 fn animate_unfocused_and_restore_sessions_default_on() {
     for k in ["animate_unfocused", "restore_sessions"] {
         assert_eq!(normalize(json!({}))[k], true);
